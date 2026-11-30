@@ -322,17 +322,20 @@
 <!-- New website banner + canonical (added Dec 2026) -->
 <link rel="canonical" href="https://drivebw.com/">
 <style>
-  .dbw-newsite { position: relative; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .9rem;
-    padding: .55rem 3rem .55rem 1rem; background: #005EE2; color: #fff; text-align: center;
-    font: 500 14px/1.4 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  /* Sticky banner: stays at the top while scrolling; the site's own sticky nav sits just below it */
+  .dbw-newsite { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.1rem;
+    padding: .8rem 3.5rem .8rem 1rem; background: #005EE2; color: #fff; text-align: center;
+    font: 600 17px/1.4 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25); }
   .dbw-newsite[hidden] { display: none; }
   .dbw-newsite p { margin: 0; color: #fff; }
-  .dbw-newsite a { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: #fff; color: #005EE2; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .dbw-newsite a { display: inline-block; padding: .45rem 1.1rem; border-radius: 999px; background: #fff; color: #005EE2; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; }
   .dbw-newsite a:hover, .dbw-newsite a:focus-visible { background: #e8f1ff; }
-  .dbw-newsite button { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 50%;
-    background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  .dbw-newsite button { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%;
+    background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
   .dbw-newsite button:hover, .dbw-newsite button:focus-visible { background: rgba(255,255,255,.18); outline: none; }
-  @media (max-width: 480px) { .dbw-newsite { font-size: 13px; padding-block: .5rem; } }
+  .nav { top: var(--dbw-banner-h, 0px); }
+  @media (max-width: 480px) { .dbw-newsite { font-size: 15px; padding: .65rem 3rem .65rem .8rem; } .dbw-newsite a { font-size: 15px; padding: .4rem 1rem; } }
 </style>
 </head>
 <body>
@@ -341,7 +344,7 @@
 <a href="https://drivebw.com">Visit drivebw.com →</a>
 <button type="button" aria-label="Hide this message" onclick="this.parentNode.hidden=true;try{localStorage.setItem('dbw-newsite','hidden')}catch(e){}">×</button>
 </div>
-<script>try{if(localStorage.getItem('dbw-newsite')==='hidden')document.getElementById('dbw-newsite').hidden=true}catch(e){}</script>
+<script>(function(){var b=document.getElementById('dbw-newsite');try{if(localStorage.getItem('dbw-newsite')==='hidden')b.hidden=true}catch(e){}function h(){document.documentElement.style.setProperty('--dbw-banner-h',(b.hidden?0:b.offsetHeight)+'px')}h();window.addEventListener('resize',h);if(window.ResizeObserver)new ResizeObserver(h).observe(b);b.querySelector('button').addEventListener('click',function(){setTimeout(h,0)})})()</script>
 <div class="noise"></div>
 <nav class="nav">
 <div class="wrap nav-inner">
